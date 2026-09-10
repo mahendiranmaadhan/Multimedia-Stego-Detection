@@ -1,0 +1,7 @@
+Flask
+numpy
+opencv-python
+matplotlib
+Pillow
+PyPDF2
+reportlab

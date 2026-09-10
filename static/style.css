@@ -1,0 +1,199 @@
+/* GLOBAL THEME */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at center, #0f2027, #0a0f1c 70%);
+    color: white;
+}
+
+html {
+    overflow-x: hidden;
+}
+
+/* ============================= */
+/* RESULT PAGE */
+/* ============================= */
+
+.result-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;   /* 🔥 CENTER FIX */
+    min-height: 100vh;
+}
+
+.result-card {
+    width: 70%;
+    max-width: 1000px;
+    background: rgba(0, 0, 0, 0.85);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+    text-align: center;
+}
+
+/* Case Info */
+
+.case-id {
+    color: #00ffff;
+    margin-bottom: 10px;
+}
+
+.meta {
+    color: #cccccc;
+    font-size: 14px;
+}
+
+/* Score */
+
+.score-box {
+    margin-top: 20px;
+}
+
+.score-value {
+    font-size: 60px;
+    font-weight: bold;
+    color: #00ffff;
+}
+
+.score-label {
+    font-size: 14px;
+    color: #aaaaaa;
+}
+
+/* Risk */
+
+.risk-box {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.risk-high {
+    background: rgba(255, 0, 0, 0.2);
+    color: red;
+}
+
+.risk-medium {
+    background: rgba(255, 165, 0, 0.2);
+    color: orange;
+}
+
+.risk-low {
+    background: rgba(0, 255, 0, 0.2);
+    color: lime;
+}
+
+/* Graph */
+
+.graph-section img {
+    max-width: 100%;
+    margin: 25px 0;
+    border-radius: 10px;
+}
+
+/* Table */
+
+.table-section table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-section td {
+    padding: 10px;
+    border: 1px solid #00ffff;
+}
+
+.key {
+    text-align: left;
+    color: #00ffff;
+}
+
+.value {
+    text-align: right;
+}
+
+/* Download Button */
+
+.download-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: #00c6ff;
+    border-radius: 30px;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.download-btn:hover {
+    background: #0072ff;
+}
+
+/* ============================= */
+/* UPLOAD PAGE */
+/* ============================= */
+
+.main-container {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.upload-box {
+    border: 2px dashed #00ffff;
+    padding: 50px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.75);
+    width: 60%;
+    margin: auto;
+    transition: 0.3s ease;
+}
+
+.upload-box.hover {
+    background: rgba(0, 255, 255, 0.1);
+    box-shadow: 0 0 20px #00ffff;
+}
+
+.browse-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.browse-btn:hover {
+    transform: scale(1.05);
+}
+
+.analyze-btn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ff512f, #dd2476);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.analyze-btn:hover {
+    transform: scale(1.05);
+}
+
+.formats {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #cccccc;
+}
+
+.selected-file {
+    margin-top: 15px;
+    color: #00ffff;
+    font-weight: bold;
+}

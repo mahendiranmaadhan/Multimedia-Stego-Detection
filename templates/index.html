@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Multimedia Stego Detection</title>
+</head>
+<body>
+
+<div class="main-container">
+    <h2>Upload Multimedia File</h2>
+
+    <form action="/analyze" method="POST" enctype="multipart/form-data">
+        <div class="upload-box" id="drop-area">
+            <p>Drag & Drop your file here</p>
+            <p>or</p>
+
+            <input type="file" name="file" id="fileElem" hidden required>
+            <label for="fileElem" class="browse-btn">Browse Files</label>
+
+            <p class="formats">
+                Supported formats: JPG, PNG, WAV, MP3, MP4, PDF, DOCX
+            </p>
+        </div>
+
+        <br>
+        <button type="submit" class="analyze-btn">Analyze File</button>
+    </form>
+</div>
+
+<script>
+const dropArea = document.getElementById("drop-area");
+const fileInput = document.getElementById("fileElem");
+
+dropArea.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropArea.classList.add("hover");
+});
+
+dropArea.addEventListener("dragleave", () => {
+    dropArea.classList.remove("hover");
+});
+
+dropArea.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropArea.classList.remove("hover");
+    fileInput.files = e.dataTransfer.files;
+    showFileName();
+});
+
+fileInput.addEventListener("change", showFileName);
+
+function showFileName() {
+    const fileName = fileInput.files[0]?.name;
+    if (fileName) {
+        let existing = document.querySelector(".selected-file");
+        if (existing) existing.remove();
+
+        const p = document.createElement("p");
+        p.className = "selected-file";
+        p.textContent = "Selected: " + fileName;
+        dropArea.appendChild(p);
+    }
+}
+</script>
+
+</body>
+</html>

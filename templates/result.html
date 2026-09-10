@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Analysis Result</title>
+</head>
+<body>
+
+<div class="result-wrapper">
+    <div class="result-card">
+
+        <h2 class="case-id">Case ID: {{ case.case_id }}</h2>
+        <p class="meta">Timestamp: {{ case.timestamp }}</p>
+        <p class="meta">SHA-256 Hash: {{ case.hash }}</p>
+
+        <div class="score-box">
+            <div class="score-value">{{ result.score }}</div>
+            <div class="score-label">Suspiciousness Score / 100</div>
+        </div>
+
+        <div class="risk-box {% if result.risk == 'High' %}risk-high{% elif result.risk == 'Medium' %}risk-medium{% else %}risk-low{% endif %}">
+            Risk Level: {{ result.risk }}
+        </div>
+
+        <div class="graph-section">
+            <img src="{{ url_for('static', filename='result_plot.png') }}" alt="Analysis Graph">
+        </div>
+
+        <div class="table-section">
+            <table>
+                <tbody>
+                    {% for key, value in result.items() %}
+                    <tr>
+                        <td class="key">{{ key }}</td>
+                        <td class="value">{{ value }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <a href="/download_report" class="download-btn">
+            Download Forensic PDF Report
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>
