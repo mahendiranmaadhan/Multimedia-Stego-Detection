@@ -64,7 +64,7 @@ The system gives a suspiciousness score and generates a forensic PDF report.
 ### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/mahendiranmaadhan/Multimedia-Stego-Detection
 cd Multimedia-Stego-Detection
 ```
 
